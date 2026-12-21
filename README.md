@@ -1,8 +1,10 @@
-# Maya — GPT-6.1 Sol evaluation build
+# Maya
 
-Maya helps a customer redeem Singtel AI Pass on the real CAST website. This branch evaluates GPT-6.1 Sol as the default model while retaining the same OpenAI Agents API orchestration, app-managed Chromium browser, Playwright tools, and customer takeover flow as the Astra build.
+**A Singtel AI Pass redemption assistant with a live browser and human takeover.**
 
-The model change is deliberately isolated to this branch. It does not alter the browser permissions, credential boundaries, code-release gate, or the main Astra deployment.
+Maya guides a customer through the CAST website using OpenAI Agents API orchestration and an app-managed Chromium browser. Customers take control for sign-in, and application-driven code submission requires explicit approval.
+
+The checked-in configuration defaults to `gpt-6.1-sol`; `OPENAI_AGENT_MODEL` selects the model. See the [model evaluation notes](SOL-EVALUATION.md) for the evaluation-specific context.
 
 This repository supports a controlled pilot with up to six concurrent, isolated browser sessions by default. Local development listens on `127.0.0.1`; a public deployment requires the explicit production settings below. Browser automation uses custom function tools, not OpenAI-hosted `computer_use`.
 
@@ -15,8 +17,8 @@ Requirements:
 - A CAST test account and its SMS phone for rehearsing the real sign-in flow.
 
 ```bash
-git clone https://github.com/Haorui117/openai-dev.git
-cd openai-dev
+git clone https://github.com/aryanjhanambi/maya-singtel-app.git
+cd maya-singtel-app
 npm ci
 npm run browser:install
 cp .env.example .env
